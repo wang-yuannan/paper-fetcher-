@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "paper-fetcher": {
+      "command": "python",
+      "args": [
+        "-X",
+        "utf8",
+        "<请改成你的实际路径>/paper-fetcher-imu/pf.py",
+        "mcp"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8",
+        "PYTHONUTF8": "1",
+        "PF_HOME": "<你的家目录>/.paper-fetcher"
+      }
+    }
+  }
+}

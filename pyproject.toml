@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper-fetcher-imu"
+version = "0.2.0"
+description = "Academic paper full-text fetcher for Inner Mongolia University (CARSI + open access + arXiv)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "typer>=0.9",
+    "rich>=13",
+    "requests>=2.31",
+    "beautifulsoup4>=4.12",
+    "lxml>=4.9",
+    # The module name 'pymupdf' first shipped in 1.24.3. Upstream declared
+    # >=1.23.0, where only 'fitz' exists, so `import pymupdf` failed.
+    "pymupdf>=1.24.3",
+    # Real Edge/Chrome control over the DevTools Protocol; no chromedriver.
+    "websocket-client>=1.6",
+    # mcp 2.x renamed FastMCP -> MCPServer. Pin the 1.x line, which the server
+    # module supports; the code also runs on 2.x if you choose to upgrade.
+    "mcp>=1.9,<2",
+]
+
+[project.optional-dependencies]
+mcp2 = ["mcp>=2.3"]
+
+[project.scripts]
+paper-fetcher = "paper_fetcher.cli:app"
+paper-fetcher-mcp = "paper_fetcher.mcp_server:main"
+
+[tool.setuptools.packages.find]
+include = ["paper_fetcher*"]

@@ -1,0 +1,8 @@
+typer>=0.9
+rich>=13
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=4.9
+pymupdf>=1.24.3
+websocket-client>=1.6
+mcp>=1.9,<2

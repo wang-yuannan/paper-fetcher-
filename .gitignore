@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# --- Local state that must never be committed -------------------------
+# Saved CARSI session cookies. These grant access to the user's campus
+# subscriptions and must never leave the local machine.
+cookies.json
+*.cookies.json
+.paper-fetcher/
+papers/
+*.pdf
+!docs/*.pdf
+
+# The automation browser profile holds live session cookies in its own
+# SQLite store -- exclude the directory and everything inside it.
+browser-profile/
+browser-profile/**
+chrome-profile/
+chrome-profile/**
+
+# User config, which contains the personal email address
+config.json
+
+# --- Editor / OS ------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# --- Scratch ----------------------------------------------------------
+_tmp*/
+*.log
