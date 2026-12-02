@@ -137,11 +137,56 @@ paper-fetcher doctor --clean
 | `fetch_many` | 一次抓多篇 |
 | `search_papers` | 检索论文 |
 | `get_paper_metadata` | 只取元数据 |
+| `get_journal_metrics` | 期刊影响因子与引用指标 |
 | `session_status` | 检查机构登录状态 |
 | `set_email` | 设置 Unpaywall 邮箱 |
 | `forget_session` | 清除登录缓存 |
 
 > **MCP 进程不会弹浏览器。** 服务端没有交互通道，所以付费论文必须先手动跑一次 `paper-fetcher login`。
+
+---
+
+## 期刊指标与分区
+
+```bash
+paper-fetcher metrics 10.1038/nature14539
+paper-fetcher metrics 0028-0836          # 按 ISSN
+paper-fetcher metrics "Cell"             # 按刊名
+```
+
+输出：
+
+```
+**期刊 Journal:** Nature
+**ISSN:** 0028-0836
+**出版社 Publisher:** Nature Portfolio
+**影响因子（2 年平均被引，JIF 口径）:** 21.46
+**期刊 h-index:** 1984
+**本文被引:** 112525
+```
+
+### 数据来源与口径
+
+指标来自 [OpenAlex](https://openalex.org)，开放、无需密钥。其中 `2yr_mean_citedness`
+是**近两年发表论文的平均被引次数**——与 Journal Impact Factor 的算术定义相同，
+但基于 OpenAlex 的引用图谱而非 Clarivate 的语料，**数值会与官方 JCR IF 有差异**。
+
+官方 JCR 影响因子属 Clarivate 专有数据，需订阅才能获取，本项目不抓取。
+
+### 关于中科院分区（重要）
+
+**本工具不提供中科院分区，因为官方数据源已经不存在了。**
+
+- 2026-03-27：中科院文献情报中心公告，**2026 年起不再更新与发布期刊分区表**，并声明任何其他机构发布的分区表均与文献中心无关
+- 2026-09-30：在线平台及**全部 API 接口**停止运行
+
+实测 `fenqubiao.com` 与 `api.fenqubiao.com` 均已无法连接。
+
+因此本工具改为输出 **ISSN**，供你对照所在机构授权的存量分区表。这是目前唯一
+可靠且合规的做法。
+
+> 若你的学校仍有内部分区系统（多所高校转为「存量数据应急使用」），可用 ISSN
+> 去那里查询。
 
 ---
 
@@ -243,6 +288,7 @@ python tests/test_edge_tab.py          # CDP 标签页（锁死 405 回归）
 python tests/test_browser_lifecycle.py # 残留进程与配置目录锁
 python tests/test_session_validation.py# 会话判定与出版商 cookie
 python tests/test_pdf_metadata.py      # PDF 标题恢复
+python tests/test_metrics.py           # 期刊指标口径与诚实标注
 python test_mcp_e2e.py                 # MCP 协议端到端
 ```
 
