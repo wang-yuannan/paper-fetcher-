@@ -36,7 +36,7 @@ PF_HOME          = <你的家目录>\.paper-fetcher
 
 ## 备选：用 JSON 导入
 
-如果面板支持导入，直接用本目录的 [`mcp-config.example.json`](mcp-config.example.json)（把里面的占位符改成你自己的路径）：
+如果面板支持导入，直接用本目录的 `mcp-config.example.json`（把里面的占位符改成你自己的路径）：
 
 ```json
 {

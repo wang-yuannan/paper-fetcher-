@@ -1,11 +1,11 @@
-# paper-fetcher
+# paper-fetcher（内蒙古大学版）
 
 给一个 DOI 或 arXiv 编号，把论文全文抓下来、提取成纯文本、PDF 存到本地。
 
 同时提供 **命令行** 和 **MCP Server**（可接入 Claude、DeepSeek Harness 等支持 MCP 的客户端），让 AI 直接帮你取文献。
 
 > 基于 [fermionoid/paper-fetcher](https://github.com/fermionoid/paper-fetcher) 改造。
-> 原版围绕香港大学的 EZproxy 编写，本项目重写了整个机构访问层，适配 **CARSI 联邦认证**。
+> 原版围绕香港大学的 EZproxy 编写，本项目重写了整个机构访问层，适配内蒙古大学的 **CARSI 联邦认证**。
 
 ---
 
@@ -115,7 +115,7 @@ paper-fetcher doctor --clean
 
 ## 接入 MCP
 
-配置示例见 [`mcp-config.example.json`](mcp-config.example.json)，把占位符替换成你的实际路径即可。
+配置示例见 `mcp-config.example.json`（在仓库根目录），把占位符替换成你的实际路径即可：
 
 ```json
 {
@@ -172,6 +172,21 @@ paper-fetcher metrics "Cell"             # 按刊名
 但基于 OpenAlex 的引用图谱而非 Clarivate 的语料，**数值会与官方 JCR IF 有差异**。
 
 官方 JCR 影响因子属 Clarivate 专有数据，需订阅才能获取，本项目不抓取。
+
+### 关于中科院分区（重要）
+
+**本工具不提供中科院分区，因为官方数据源已经不存在了。**
+
+- 2026-03-27：中科院文献情报中心公告，**2026 年起不再更新与发布期刊分区表**，并声明任何其他机构发布的分区表均与文献中心无关
+- 2026-09-30：在线平台及**全部 API 接口**停止运行
+
+实测 `fenqubiao.com` 与 `api.fenqubiao.com` 均已无法连接。
+
+因此本工具改为输出 **ISSN**，供你对照所在机构授权的存量分区表。这是目前唯一
+可靠且合规的做法。
+
+> 若你的学校仍有内部分区系统（多所高校转为「存量数据应急使用」），可用 ISSN
+> 去那里查询。
 
 ---
 
@@ -281,4 +296,4 @@ python test_mcp_e2e.py                 # MCP 协议端到端
 
 ## License
 
-MIT，见 [LICENSE](LICENSE)。
+MIT。许可证全文见仓库根目录的 `LICENSE` 文件。
